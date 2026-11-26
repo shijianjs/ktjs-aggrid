@@ -19,7 +19,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
@@ -155,7 +155,7 @@ internal class GridPage : DemoPage() {
         section.body.append(
             Grid.NAME { show(150); add(*buttons.toTypedArray()) },
             status.root,
-            exampleBox(null, host),
+            ExampleBox.NAME { add(host) },
         )
 
         body.append(section.root)
