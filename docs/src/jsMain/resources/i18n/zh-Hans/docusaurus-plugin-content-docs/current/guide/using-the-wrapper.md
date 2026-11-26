@@ -15,7 +15,7 @@ kotlin {
     }
     sourceSets {
         jsMain.dependencies {
-            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.1")
+            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.2")
             implementation("io.github.shijianjs:ktjs-aggrid:36.3.0-kt.1")
         }
     }
