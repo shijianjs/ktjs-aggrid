@@ -124,7 +124,7 @@ internal class GridPage : DemoPage() {
     private var added = 0
 
     private val host: HTMLElement = HtmlTagName.div {
-        setAttribute("data-grid", "")
+        dataset["grid"] = ""
         inlineStyle.apply {
             height = 520.px
         }
@@ -135,7 +135,7 @@ internal class GridPage : DemoPage() {
 
     /** One button per action, each tagged so the end-to-end suite can address it by name. */
     private val buttons: List<ButtonElement> = ACTIONS.map { action ->
-        VaadinTagName.button { setAttribute("data-action", action.id) }
+        VaadinTagName.button { dataset["action"] = action.id }
     }
 
     init {
@@ -152,7 +152,7 @@ internal class GridPage : DemoPage() {
         )
 
         body.append(section.root)
-        status.root.setAttribute("data-status", "")
+        status.root.dataset["status"] = ""
 
         buttons.forEachIndexed { index, button ->
             val action = ACTIONS[index]
@@ -253,10 +253,10 @@ internal class GridPage : DemoPage() {
         val pageNumber = api.paginationGetCurrentPage().toInt() + 1
         val pages = api.paginationGetTotalPages().toInt()
         status.set("${gridTexts.current.rows}: ${rows.size} · ${gridTexts.current.page}: $pageNumber/$pages")
-        status.root.setAttribute("data-rows", "${rows.size}")
-        status.root.setAttribute("data-displayed", "$displayed")
-        status.root.setAttribute("data-page", "$pageNumber")
-        status.root.setAttribute("data-pages", "$pages")
+        status.root.dataset["rows"] = "${rows.size}"
+        status.root.dataset["displayed"] = "$displayed"
+        status.root.dataset["page"] = "$pageNumber"
+        status.root.dataset["pages"] = "$pages"
     }
 
     companion object : GridPageDefaultReference()
