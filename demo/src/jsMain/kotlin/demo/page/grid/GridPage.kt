@@ -18,6 +18,8 @@ import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataActionAttr
+import io.github.shijianjs.ktjs.demo.marker.dataStatusAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
@@ -34,6 +36,11 @@ import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import demo.dataDisplayedAttr
+import demo.dataGridAttr
+import demo.dataPageAttr
+import demo.dataPagesAttr
+import demo.dataRowsAttr
 
 /** A row of the demo grid. Upstream row data is untyped, so this is only a Kotlin-side shape. */
 private external interface Car {
@@ -124,7 +131,7 @@ internal class GridPage : DemoPage() {
     private var added = 0
 
     private val host: HTMLElement = HtmlTagName.div {
-        dataset["grid"] = ""
+        dataGridAttr.value = true
         inlineStyle.apply {
             height = 520.px
         }
@@ -135,7 +142,7 @@ internal class GridPage : DemoPage() {
 
     /** One button per action, each tagged so the end-to-end suite can address it by name. */
     private val buttons: List<ButtonElement> = ACTIONS.map { action ->
-        VaadinTagName.button { dataset["action"] = action.id }
+        VaadinTagName.button { dataActionAttr.value = action.id }
     }
 
     init {
@@ -152,7 +159,7 @@ internal class GridPage : DemoPage() {
         )
 
         body.append(section.root)
-        status.root.dataset["status"] = ""
+        status.root.dataStatusAttr.value = true
 
         buttons.forEachIndexed { index, button ->
             val action = ACTIONS[index]
@@ -253,10 +260,10 @@ internal class GridPage : DemoPage() {
         val pageNumber = api.paginationGetCurrentPage().toInt() + 1
         val pages = api.paginationGetTotalPages().toInt()
         status.set("${gridTexts.current.rows}: ${rows.size} · ${gridTexts.current.page}: $pageNumber/$pages")
-        status.root.dataset["rows"] = "${rows.size}"
-        status.root.dataset["displayed"] = "$displayed"
-        status.root.dataset["page"] = "$pageNumber"
-        status.root.dataset["pages"] = "$pages"
+        status.root.dataRowsAttr.value = rows.size
+        status.root.dataDisplayedAttr.value = displayed
+        status.root.dataPageAttr.value = pageNumber
+        status.root.dataPagesAttr.value = pages
     }
 
     companion object : GridPageDefaultReference()
