@@ -1,6 +1,5 @@
 package demo.page.grid
 
-import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.aggrid.AG_GRID_LOCALE_EN_US
 import io.github.shijianjs.ktjs.aggrid.AG_GRID_LOCALE_ZH_CN
 import io.github.shijianjs.ktjs.aggrid.AllCommunityModule
@@ -14,17 +13,16 @@ import io.github.shijianjs.ktjs.aggrid.ThemeOrString
 import io.github.shijianjs.ktjs.aggrid.createGrid
 import io.github.shijianjs.ktjs.aggrid.moduleRegistryStatics
 import io.github.shijianjs.ktjs.aggrid.themeQuartz
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Grid
-import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import js.objects.unsafeJso
@@ -63,6 +61,7 @@ private fun initialRows(): MutableList<Car> = mutableListOf(
 )
 
 private val gridEnglish: GridTexts = GridTexts(
+    i18nLang = Langs.EN,
     title = "Grid",
     summary = "The real AG Grid Community engine behind the wrapper: sort a column by its header, filter it " +
         "from the menu, and page through the rows while the toolbar drives the same grid through " +
@@ -81,6 +80,7 @@ private val gridEnglish: GridTexts = GridTexts(
 )
 
 private val gridChinese: GridTexts = GridTexts(
+    i18nLang = Langs.ZH_HANS,
     title = "表格",
     summary = "封装背后的真实 AG Grid 社区版引擎：点表头排序、从菜单里筛选、翻页，工具栏则通过 " +
         "`applyTransaction` 与 `paginationGoToNextPage` 操作同一张表。",
@@ -96,10 +96,7 @@ private val gridChinese: GridTexts = GridTexts(
     locale = AG_GRID_LOCALE_ZH_CN.unsafeCast<LocaleText>(),
 )
 
-private val gridTexts: Translations<GridTexts> = texts(
-    Langs.EN to gridEnglish,
-    Langs.ZH_HANS to gridChinese,
-)
+private val gridTexts: Translations<GridTexts> = Translations(gridEnglish, gridChinese)
 
 private val ACTIONS: List<Action> = listOf(
     Action("add") { page, api -> page.addRow(api) },
@@ -118,11 +115,7 @@ private val ACTIONS: List<Action> = listOf(
  */
 internal class GridPage : DemoPage() {
 
-    private val texts = Binder(gridTexts)
-
     /** The strings the column headers and the readout use; kept in step with the switch. */
-    private var current: GridTexts = gridEnglish
-
     private var api: GridApi? = null
 
     private val rows = initialRows()
@@ -150,8 +143,8 @@ internal class GridPage : DemoPage() {
         moduleRegistryStatics.registerModules(arrayOf<Module>(AllCommunityModule))
 
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.gridHeading })
-        texts.bind(section.hint, { it.hint })
+        gridTexts.bind(section.heading) { textContent = it.gridHeading }
+        gridTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(
             Grid.NAME { show(150); add(*buttons.toTypedArray()) },
             status.root,
@@ -170,6 +163,23 @@ internal class GridPage : DemoPage() {
         }
 
         createOnceMounted()
+        gridTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            buttons.forEachIndexed { index, button ->
+                button.textContent = copy.labels.getOrElse(index) { "" }
+            }
+            // AG Grid takes its locale at creation: `setGridOption("localeText", …)` reaches the headers,
+            // but the pager is a component that only re-renders when its own options change, and forcing
+            // it leaves the page numbers blank. So the grid is recreated — the strings are right in one
+            // frame, at the cost of the sort and filter the user had set up. The rows, the page size and
+            // the column definitions are the page's own state and survive.
+            api?.destroy()
+            api = null
+            host.replaceChildren()
+            createOnceMounted()
+        }
     }
 
     /**
@@ -197,10 +207,10 @@ internal class GridPage : DemoPage() {
     }
 
     private fun columns(): Array<JsAny> = arrayOf(
-        column("make", current.columnMake),
-        column("model", current.columnModel),
-        column("price", current.columnPrice),
-        column("rating", current.columnRating),
+        column("make", gridTexts.current.columnMake),
+        column("model", gridTexts.current.columnModel),
+        column("price", gridTexts.current.columnPrice),
+        column("rating", gridTexts.current.columnRating),
     )
 
     private fun options(): GridOptions = unsafeJso<GridOptions> {
@@ -211,7 +221,7 @@ internal class GridPage : DemoPage() {
         }
         pagination = true
         paginationPageSize = 5.0
-        localeText = current.locale
+        localeText = gridTexts.current.locale
         theme = ThemeOrString(themeQuartz)
         animateRows = true
     }
@@ -242,30 +252,11 @@ internal class GridPage : DemoPage() {
         val displayed = api.getDisplayedRowCount().toInt()
         val pageNumber = api.paginationGetCurrentPage().toInt() + 1
         val pages = api.paginationGetTotalPages().toInt()
-        status.set("${current.rows}: ${rows.size} · ${current.page}: $pageNumber/$pages")
+        status.set("${gridTexts.current.rows}: ${rows.size} · ${gridTexts.current.page}: $pageNumber/$pages")
         status.root.setAttribute("data-rows", "${rows.size}")
         status.root.setAttribute("data-displayed", "$displayed")
         status.root.setAttribute("data-page", "$pageNumber")
         status.root.setAttribute("data-pages", "$pages")
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        current = gridTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        buttons.forEachIndexed { index, button ->
-            button.textContent = current.labels.getOrElse(index) { "" }
-        }
-        // AG Grid takes its locale at creation: `setGridOption("localeText", …)` reaches the headers,
-        // but the pager is a component that only re-renders when its own options change, and forcing
-        // it leaves the page numbers blank. So the grid is recreated — the strings are right in one
-        // frame, at the cost of the sort and filter the user had set up. The rows, the page size and
-        // the column definitions are the page's own state and survive.
-        api?.destroy()
-        api = null
-        host.replaceChildren()
-        createOnceMounted()
     }
 
     companion object : GridPageDefaultReference()
