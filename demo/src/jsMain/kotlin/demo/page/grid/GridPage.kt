@@ -22,8 +22,6 @@ import io.github.shijianjs.ktjs.demo.marker.dataActionAttr
 import io.github.shijianjs.ktjs.demo.marker.dataStatusAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.dom.i18n.Langs
-import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
@@ -49,77 +47,6 @@ private external interface Car {
     var price: Double
     var rating: Double
 }
-
-private fun car(make: String, model: String, price: Double, rating: Double): Car = unsafeJso<Car> {
-    this.make = make
-    this.model = model
-    this.price = price
-    this.rating = rating
-}
-
-private fun initialRows(): MutableList<Car> = mutableListOf(
-    car("Toyota", "Corolla", 32000.0, 4.3),
-    car("Ford", "Mondeo", 35000.0, 4.1),
-    car("Porsche", "Boxster", 72000.0, 4.7),
-    car("Honda", "Civic", 29000.0, 4.4),
-    car("BMW", "M3", 68000.0, 4.6),
-    car("Volkswagen", "Golf", 27000.0, 4.2),
-    car("Mazda", "MX-5", 31000.0, 4.5),
-)
-
-private val gridEnglish: GridTexts = GridTexts(
-    i18nLang = Langs.EN,
-    title = "Grid",
-    summary = "The real AG Grid Community engine behind the wrapper: sort a column by its header, filter it " +
-        "from the menu, and page through the rows while the toolbar drives the same grid through " +
-        "`applyTransaction` and `paginationGoToNextPage`.",
-    gridHeading = "Live grid",
-    hint = "Everything below is the wrapper's API: `createGrid`, `applyTransaction`, `setGridOption` and the " +
-        "pagination calls.",
-    labels = listOf("Add row", "Remove row", "Previous page", "Next page"),
-    columnMake = "Make",
-    columnModel = "Model",
-    columnPrice = "Price",
-    columnRating = "Rating",
-    rows = "Rows",
-    page = "Page",
-    locale = AG_GRID_LOCALE_EN_US.unsafeCast<LocaleText>(),
-)
-
-private val gridChinese: GridTexts = GridTexts(
-    i18nLang = Langs.ZH_HANS,
-    title = "表格",
-    summary = "封装背后的真实 AG Grid 社区版引擎：点表头排序、从菜单里筛选、翻页，工具栏则通过 " +
-        "`applyTransaction` 与 `paginationGoToNextPage` 操作同一张表。",
-    gridHeading = "实时表格",
-    hint = "下面的一切都来自 wrapper 的 API：`createGrid`、`applyTransaction`、`setGridOption` 以及分页那几个调用。",
-    labels = listOf("新增一行", "删除一行", "上一页", "下一页"),
-    columnMake = "厂商",
-    columnModel = "车型",
-    columnPrice = "价格",
-    columnRating = "评分",
-    rows = "行数",
-    page = "页码",
-    locale = AG_GRID_LOCALE_ZH_CN.unsafeCast<LocaleText>(),
-)
-
-private val gridTexts: Translations<GridTexts> = Translations(gridEnglish, gridChinese)
-
-private val ACTIONS: List<Action> = listOf(
-    Action("add") { page, api -> page.addRow(api) },
-    Action("remove") { page, api -> page.removeRow(api) },
-    Action("previous") { page, api -> api.paginationGoToPreviousPage(); page.refresh(api) },
-    Action("next") { page, api -> api.paginationGoToNextPage(); page.refresh(api) },
-)
-
-/**
- * The grid page: a toolbar, the live grid, and a readout of how many rows it holds and which page it
- * shows.
- *
- * AG Grid paints itself: its theming is a JavaScript value (`themeQuartz`), not a stylesheet, so the
- * page re-hosts nothing. The host only needs a definite height, because the grid sizes its viewport
- * from the element it was created on.
- */
 internal class GridPage : DemoPage() {
 
     /** The strings the column headers and the readout use; kept in step with the switch. */
@@ -150,8 +77,8 @@ internal class GridPage : DemoPage() {
         moduleRegistryStatics.registerModules(arrayOf<Module>(AllCommunityModule))
 
         val section = SectionBlock.NAME { show() }
-        gridTexts.bind(section.heading) { textContent = it.gridHeading }
-        gridTexts.bind(section.hint) { textContent = it.hint }
+        GridTexts.translations.bind(section.heading) { textContent = it.gridHeading }
+        GridTexts.translations.bind(section.hint) { textContent = it.hint }
         section.body.append(
             Grid.NAME { show(150); add(*buttons.toTypedArray()) },
             status.root,
@@ -170,7 +97,7 @@ internal class GridPage : DemoPage() {
         }
 
         createOnceMounted()
-        gridTexts {
+        GridTexts.translations {
             val copy = it
             setTitle(copy.title)
             setSummary(copy.summary)
@@ -214,10 +141,10 @@ internal class GridPage : DemoPage() {
     }
 
     private fun columns(): Array<JsAny> = arrayOf(
-        column("make", gridTexts.current.columnMake),
-        column("model", gridTexts.current.columnModel),
-        column("price", gridTexts.current.columnPrice),
-        column("rating", gridTexts.current.columnRating),
+        column("make", GridTexts.translations.current.columnMake),
+        column("model", GridTexts.translations.current.columnModel),
+        column("price", GridTexts.translations.current.columnPrice),
+        column("rating", GridTexts.translations.current.columnRating),
     )
 
     private fun options(): GridOptions = unsafeJso<GridOptions> {
@@ -228,7 +155,7 @@ internal class GridPage : DemoPage() {
         }
         pagination = true
         paginationPageSize = 5.0
-        localeText = gridTexts.current.locale
+        localeText = GridTexts.translations.current.locale
         theme = ThemeOrString(themeQuartz)
         animateRows = true
     }
@@ -259,12 +186,48 @@ internal class GridPage : DemoPage() {
         val displayed = api.getDisplayedRowCount().toInt()
         val pageNumber = api.paginationGetCurrentPage().toInt() + 1
         val pages = api.paginationGetTotalPages().toInt()
-        status.set("${gridTexts.current.rows}: ${rows.size} · ${gridTexts.current.page}: $pageNumber/$pages")
+        status.set("${GridTexts.translations.current.rows}: ${rows.size} · ${GridTexts.translations.current.page}: $pageNumber/$pages")
         status.root.dataRowsAttr.value = rows.size
         status.root.dataDisplayedAttr.value = displayed
         status.root.dataPageAttr.value = pageNumber
         status.root.dataPagesAttr.value = pages
     }
 
-    companion object : GridPageDefaultReference()
+    companion object : GridPageDefaultReference() {
+
+    private fun car(make: String, model: String, price: Double, rating: Double): Car = unsafeJso<Car> {
+        this.make = make
+        this.model = model
+        this.price = price
+        this.rating = rating
+    }
+
+
+    private fun initialRows(): MutableList<Car> = mutableListOf(
+        car("Toyota", "Corolla", 32000.0, 4.3),
+        car("Ford", "Mondeo", 35000.0, 4.1),
+        car("Porsche", "Boxster", 72000.0, 4.7),
+        car("Honda", "Civic", 29000.0, 4.4),
+        car("BMW", "M3", 68000.0, 4.6),
+        car("Volkswagen", "Golf", 27000.0, 4.2),
+        car("Mazda", "MX-5", 31000.0, 4.5),
+    )
+
+
+    private val ACTIONS: List<Action> = listOf(
+        Action("add") { page, api -> page.addRow(api) },
+        Action("remove") { page, api -> page.removeRow(api) },
+        Action("previous") { page, api -> api.paginationGoToPreviousPage(); page.refresh(api) },
+        Action("next") { page, api -> api.paginationGoToNextPage(); page.refresh(api) },
+    )
+
+    /**
+     * The grid page: a toolbar, the live grid, and a readout of how many rows it holds and which page it
+     * shows.
+     *
+     * AG Grid paints itself: its theming is a JavaScript value (`themeQuartz`), not a stylesheet, so the
+     * page re-hosts nothing. The host only needs a definite height, because the grid sizes its viewport
+     * from the element it was created on.
+     */
+    }
 }
