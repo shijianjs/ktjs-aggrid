@@ -4,14 +4,15 @@ description: Kotlin/JS bindings for AG Grid Community, generated from the upstre
 hide_table_of_contents: true
 ---
 
-import logo from '@site/static/img/ktjs-aggrid-logo.png';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 {/* The `<ktjs-…>` sections come from the ktjs-docusaurus kit: the Gradle plugin publishes its bundle
     under `static/ktjs-client/`, and `ClientModule.kt` loads it once the page is hydrated. `href`s stay
-    relative so the same page works under both locale prefixes; `logo` is imported so the URL carries
-    whatever `baseUrl` this site is deployed under. */}
+    relative so the same page works under both locale prefixes; `useBaseUrl` builds the logo URL so
+    it carries whatever `baseUrl` this site is deployed under. The SVG is not imported: this site
+    runs SVGR, so an import would hand the hero a React component instead of a URL. */}
 
-<ktjs-hero logo-src={logo} title="ktjs-aggrid" tagline="AG Grid Community, typed for Kotlin/JS">
+<ktjs-hero logo-src={useBaseUrl('/img/ktjs-aggrid-logo.svg')} title="ktjs-aggrid" tagline="AG Grid Community, typed for Kotlin/JS">
 
 <ktjs-action kind="primary" href="intro">Get started</ktjs-action>
 

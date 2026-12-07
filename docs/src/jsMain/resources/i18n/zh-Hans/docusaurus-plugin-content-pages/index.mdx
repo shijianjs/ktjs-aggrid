@@ -4,13 +4,14 @@ description: AG Grid Community 的 Kotlin/JS 绑定，由上游类型定义生�
 hide_table_of_contents: true
 ---
 
-import logo from '@site/static/img/ktjs-aggrid-logo.png';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 {/* `<ktjs-…>` 分区来自 ktjs-docusaurus 的工具箱：Gradle 插件把它的 bundle 放到 `static/ktjs-client/`，
     `ClientModule.kt` 在页面 hydrate 之后加载它。`href` 写成相对路径，两种 locale 前缀下都能用；
-    `logo` 用 import 取，这样 URL 会带上本站实际的 `baseUrl`。 */}
+    `logo` 用 `useBaseUrl` 取，这样 URL 会带上本站实际的 `baseUrl`
+    （这个 SVG 不能 import：本站启用了 SVGR，拿到的是 React 组件）。 */}
 
-<ktjs-hero logo-src={logo} title="ktjs-aggrid" tagline="AG Grid 社区版，为 Kotlin/JS 提供类型">
+<ktjs-hero logo-src={useBaseUrl('/img/ktjs-aggrid-logo.svg')} title="ktjs-aggrid" tagline="AG Grid 社区版，为 Kotlin/JS 提供类型">
 
 <ktjs-action kind="primary" href="intro">开始使用</ktjs-action>
 

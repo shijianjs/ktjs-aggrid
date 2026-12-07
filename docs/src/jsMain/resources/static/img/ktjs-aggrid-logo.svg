@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" role="img" aria-label="ktjs-aggrid logo">
+  <title>ktjs-aggrid logo</title>
+  <defs>
+    <linearGradient id="windowFill" x1="416" y1="204" x2="596" y2="788" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0c9dff"/>
+      <stop offset=".4" stop-color="#0058e9"/>
+      <stop offset="1" stop-color="#0014c7"/>
+    </linearGradient>
+    <linearGradient id="windowEdge" x1="440" y1="200" x2="572" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7eeaff"/>
+      <stop offset=".28" stop-color="#0086ff"/>
+      <stop offset="1" stop-color="#0015c4"/>
+    </linearGradient>
+    <linearGradient id="headerFill" x1="464" y1="332" x2="944" y2="404" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0069e6"/>
+      <stop offset="1" stop-color="#0079ff"/>
+    </linearGradient>
+    <linearGradient id="canvasFill" x1="480" y1="408" x2="920" y2="708" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8efff"/>
+      <stop offset="1" stop-color="#f9f9ff"/>
+    </linearGradient>
+    <linearGradient id="backFill" x1="160" y1="188" x2="268" y2="552" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00e5f0"/>
+      <stop offset=".35" stop-color="#009bff"/>
+      <stop offset="1" stop-color="#0034e5"/>
+    </linearGradient>
+    <linearGradient id="lowerRibbon" x1="228" y1="640" x2="600" y2="708" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0033d8"/>
+      <stop offset=".45" stop-color="#007dfb"/>
+      <stop offset="1" stop-color="#00e5f3"/>
+    </linearGradient>
+    <linearGradient id="upperRibbon" x1="160" y1="696" x2="556" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7820ff"/>
+      <stop offset=".23" stop-color="#b94bfc"/>
+      <stop offset=".51" stop-color="#f84dcc"/>
+      <stop offset=".74" stop-color="#ff8d52"/>
+      <stop offset="1" stop-color="#fff400"/>
+    </linearGradient>
+    <linearGradient id="ribbonShine" x1="128" y1="604" x2="568" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffa3ff" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="keyFill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e9f6ff"/>
+      <stop offset="1" stop-color="#d1dfff"/>
+    </linearGradient>
+    <linearGradient id="keyButton" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b9e8ff"/>
+      <stop offset="1" stop-color="#66b9f6"/>
+    </linearGradient>
+    <linearGradient id="frontCube" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00d5f3"/>
+      <stop offset="1" stop-color="#0060eb"/>
+    </linearGradient>
+    <linearGradient id="frontUpper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00e9ed"/>
+      <stop offset="1" stop-color="#00b5f3"/>
+    </linearGradient>
+    <linearGradient id="frontLower" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f13cf8"/>
+      <stop offset="1" stop-color="#7b00e8"/>
+    </linearGradient>
+    <linearGradient id="frontRight" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffd000"/>
+      <stop offset="1" stop-color="#ff7e00"/>
+    </linearGradient>
+    <linearGradient id="cubeRim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#d6e4ff"/>
+    </linearGradient>
+    <linearGradient id="redButton" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffb0d0"/>
+      <stop offset="1" stop-color="#ff3d8a"/>
+    </linearGradient>
+    <linearGradient id="yellowButton" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff57b"/>
+      <stop offset="1" stop-color="#ffd000"/>
+    </linearGradient>
+    <linearGradient id="greenButton" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b8ff8c"/>
+      <stop offset="1" stop-color="#00e8a6"/>
+    </linearGradient>
+  </defs>
+
+
+
+  <g id="browser-window">
+    <path d="M216 164H868C916 164 944 196 944 244V688C944 740 912 772 864 772H216C140 772 92 724 92 652V300C92 220 140 164 216 164Z" fill="url(#windowFill)" stroke="url(#windowEdge)" stroke-width="6"/>
+    <path d="M220 172H864C908 172 936 200 936 244V324C924 304 904 296 876 296H116V300C116 224 156 172 220 172Z" fill="url(#backFill)"/>
+    <path d="M220 172H864C900 172 924 188 932 216" fill="none" stroke="#b7f7ff" stroke-width="4"/>
+    <path d="M112 312V616" fill="none" stroke="#00f4f6" stroke-width="6"/>
+  </g>
+
+  <g id="browser-toolbar">
+    <path d="M376 300H876C912 300 936 316 936 352V412H320V356C320 320 340 300 376 300Z" fill="url(#headerFill)" stroke="#71c8ff" stroke-width="5"/>
+    <path d="M576 312V404M752 312V404" fill="none" stroke="#8bd4ff" stroke-width="6"/>
+    <path d="M376 308H876C908 308 928 320 932 348" fill="none" stroke="#c3f2ff" stroke-width="4"/>
+    <rect x="604" y="344" width="116" height="28" rx="10" fill="url(#keyButton)"/>
+    <rect x="784" y="344" width="112" height="28" rx="10" fill="url(#keyButton)"/>
+    <rect x="444" y="344" width="96" height="28" rx="10" fill="#0096ff" opacity=".65"/>
+  </g>
+
+  <g id="browser-content">
+    <path d="M336 408H936V680C936 728 908 760 864 760H580Z" fill="url(#canvasFill)" stroke="#a6bdf7" stroke-width="4"/>
+    <path d="M340 412H932V480H340ZM360 492H564V572H360ZM576 492H736V572H576ZM752 492H932V572H752ZM380 584H564V656H380ZM576 584H736V656H576ZM752 584H932V656H752ZM436 668H564V748H576ZM580 668H736V748H580ZM752 668H932V684C932 724 908 748 864 748H752Z" fill="none" stroke="#fff" stroke-width="6"/>
+  </g>
+
+  <g id="window-controls">
+    <circle cx="758" cy="256" r="21" fill="url(#redButton)" stroke="#ffc2e4" stroke-width="3"/>
+    <circle cx="820" cy="256" r="21" fill="url(#yellowButton)" stroke="#fff9a0" stroke-width="3"/>
+    <circle cx="882" cy="256" r="21" fill="url(#greenButton)" stroke="#c6ffd1" stroke-width="3"/>
+    <path d="M744 248Q748 238 760 240M806 248Q810 238 822 240M868 248Q872 238 884 240" fill="none" stroke="#fff" stroke-width="3" opacity=".65"/>
+  </g>
+
+  <g id="lower-ribbon">
+    <path d="M160 612 340 444 628 736C656 764 664 792 640 816 628 828 612 832 588 832H416C384 832 360 824 336 800Z" fill="url(#lowerRibbon)" stroke="#0039db" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M176 612 340 456 620 740" fill="none" stroke="#3edbff" stroke-width="5" opacity=".8"/>
+    <path d="M176 632 340 796C364 820 388 828 420 828H588" fill="none" stroke="#00f0ff" stroke-width="4" opacity=".7"/>
+  </g>
+
+  <g id="diagonal-ribbon">
+    <path d="M104 504 444 184C464 164 484 158 512 158H612C648 158 664 176 640 204L136 660C112 684 104 704 112 728 116 748 132 760 156 768 96 764 64 724 64 668V588C64 552 76 524 104 504Z" fill="url(#upperRibbon)" stroke="#c47cf4" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M108 504 448 184C468 164 488 160 512 160H612C628 160 640 164 644 172" fill="none" stroke="#fff8b1" stroke-width="6" stroke-linecap="round"/>
+    <path d="M104 508C80 532 72 560 72 592V664C72 720 100 756 144 764" fill="none" stroke="#f2b7ff" stroke-width="5"/>
+    <path d="M140 656 632 204" fill="none" stroke="#c83fd4" stroke-width="4" opacity=".65"/>
+  </g>
+
+  <g id="foreground-cube-outlines" fill="none" stroke-linejoin="round">
+    <path d="M836 540 924 592V680L836 732 748 680V592Z" stroke="#c7d5ff" stroke-width="20" opacity=".45"/>
+    <path d="M736 628 832 684V772L736 828 668 780V684Z" stroke="#c7d5ff" stroke-width="20" opacity=".45"/>
+    <path d="M944 620 1000 652V736L944 772 840 716V652Z" stroke="#c7d5ff" stroke-width="20" opacity=".45"/>
+    <path d="M836 740 920 788V848L840 896 752 844V788Z" stroke="#d0d0ff" stroke-width="20" opacity=".45"/>
+  </g>
+
+  <g id="upper-cube">
+    <path d="M836 540 920 592V676L836 728 752 676V592Z" fill="url(#cubeRim)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M836 548 912 596 836 644 760 596Z" fill="url(#frontUpper)"/>
+    <path d="M760 596 836 644V716L760 672Z" fill="#0089f3"/>
+    <path d="M836 644 912 596V672L836 720Z" fill="#00c3f2"/>
+    <path d="M836 548V644" fill="none" stroke="#5eeaf4" stroke-width="3" opacity=".6"/>
+  </g>
+
+  <g id="left-cube">
+    <path d="M736 628 828 684V772L736 828 668 780V684Z" fill="url(#cubeRim)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M736 636 820 688 736 736 676 688Z" fill="url(#frontUpper)"/>
+    <path d="M676 688 736 736V816L676 776Z" fill="#0078f0"/>
+    <path d="M736 736 820 688V768L736 820Z" fill="#00b6f3"/>
+    <path d="M736 640V732" fill="none" stroke="#6eeaf5" stroke-width="3" opacity=".5"/>
+  </g>
+
+  <g id="right-cube">
+    <path d="M944 620 996 652V736L944 772 840 716V652Z" fill="url(#cubeRim)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M944 628 988 656 944 684 848 656Z" fill="#fff000"/>
+    <path d="M848 656 944 684V764L848 712Z" fill="url(#frontRight)"/>
+    <path d="M944 684 988 656V732L944 764Z" fill="#ffa800"/>
+    <path d="M944 688V760" fill="none" stroke="#ffe65a" stroke-width="3" opacity=".7"/>
+  </g>
+
+  <g id="bottom-cube">
+    <path d="M836 740 916 788V848L840 896 752 844V788Z" fill="url(#cubeRim)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M836 748 908 792 836 840 760 792Z" fill="url(#frontLower)"/>
+    <path d="M760 792 836 840V884L760 840Z" fill="#8d00e4"/>
+    <path d="M836 840 908 792V844L836 888Z" fill="#b62aff"/>
+    <path d="M836 752V836" fill="none" stroke="#ff8df8" stroke-width="3" opacity=".5"/>
+  </g>
+</svg>
