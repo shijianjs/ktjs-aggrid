@@ -7,6 +7,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import web.cssom.px
 import web.dom.document
 import web.html.HTMLDivElement
 
@@ -24,8 +25,8 @@ external interface Car {
 class GridTest {
     private fun host(): HTMLDivElement {
         val element = document.createElement("div").unsafeCast<HTMLDivElement>()
-        element.style.width = "600px"
-        element.style.height = "300px"
+        element.style.width = 600.px
+        element.style.height = 300.px
         document.body.appendChild(element)
         return element
     }
