@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 2
 ---
 
 # Using the wrapper
@@ -89,7 +89,7 @@ val options = unsafeJso<GridOptions> {
 
 Note what is *not* written: `columnDefs` takes `Array<JsAny>` rather than a `ColDef | ColGroupDef` union,
 because upstream declares it as a generic union of two structural types (see
-[API coverage](api-coverage.md#what-the-wrapper-cannot-express)). Each element is still a checked
+[API coverage](../development/api-coverage.md#what-the-wrapper-cannot-express)). Each element is still a checked
 `ColDef`; only the array's element type is wide.
 
 Optional properties are `T?`: leave a property unset and the grid sees `undefined`. Assigning `null`
@@ -169,4 +169,4 @@ the page. Mixing the two without saying so is what AG Grid reports as error #239
 - **Objects come from `unsafeJso`,** never from a wrapper-specific builder; there is no DSL to learn.
 
 The full picture, including the 444 places where the emitted type is wider than upstream's, is in
-[API coverage](api-coverage.md).
+[API coverage](../development/api-coverage.md).

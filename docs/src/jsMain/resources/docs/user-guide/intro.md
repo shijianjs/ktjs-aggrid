@@ -1,4 +1,5 @@
 ---
+slug: /intro
 sidebar_position: 1
 title: Introduction
 ---
@@ -51,8 +52,8 @@ next to this site and the demo.
 
 ## Where to go next
 
-- [Getting started](guide/getting-started.md) — build it, test it, run the two dev servers.
-- [Using the wrapper](guide/using-the-wrapper.md) — registration, grid creation, options, transactions,
+- [Getting started](development/quick-start.md) — build it, test it, run the two dev servers.
+- [Using the wrapper](using-the-wrapper.md) — registration, grid creation, options, transactions,
   locale and theming.
-- [API coverage](guide/api-coverage.md) — how the declarations are produced, what the 444 fallbacks are,
+- [API coverage](development/api-coverage.md) — how the declarations are produced, what the 444 fallbacks are,
   and what the wrapper cannot express.

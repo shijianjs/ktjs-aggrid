@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 2
 ---
 
 # 使用封装
@@ -85,7 +85,7 @@ val options = unsafeJso<GridOptions> {
 
 注意这里*没写*的东西：`columnDefs` 的类型是 `Array<JsAny>`，而不是 `ColDef | ColGroupDef` 联合，
 因为上游把它声明成两个结构类型的泛型联合（原因见
-[API 覆盖](api-coverage.md#封装表达不了什么)）。每个元素仍然是受检查的 `ColDef`，宽的只是数组的元素类型。
+[API 覆盖](../development/api-coverage.md#封装表达不了什么)）。每个元素仍然是受检查的 `ColDef`，宽的只是数组的元素类型。
 
 可选属性是 `T?`：不写就等于留给网格 `undefined`。赋 `null` 会真的写入 `null`，对 AG Grid 来说这是另一回事。
 
@@ -158,4 +158,4 @@ theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz.withPart(color
 - **`any` / `unknown` 保持 `JsAny`。** 这是上游的事实，不是偷懒。
 - **对象一律用 `unsafeJso`**，没有封装自造的 builder，也没有要学的 DSL。
 
-完整情况——包括 444 处发射结果比上游更宽的地方——见 [API 覆盖](api-coverage.md)。
+完整情况——包括 444 处发射结果比上游更宽的地方——见 [API 覆盖](../development/api-coverage.md)。
