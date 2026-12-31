@@ -19,6 +19,7 @@ the coverage document the task list links to.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -1709,6 +1710,14 @@ def emit(args, universe, public, decls) -> int:
     return 0
 
 
+def pinned_version() -> str:
+    """The upstream npm version pinned in the root ``package.json``."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(root, "package.json"), encoding="utf-8") as handle:
+        manifest = json.load(handle)
+    return manifest["dependencies"]["ag-grid-community"]
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--types", required=True, help="ag-grid-community/dist/types/src")
@@ -1719,8 +1728,10 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--emit", action="store_true", help="write the Kotlin declarations")
     parser.add_argument("--out", default="ktjs-aggrid/src/jsMain/kotlin/io/github/shijianjs/ktjs/aggrid")
     parser.add_argument("--report", default="docs/development/api-surface-report.md")
-    parser.add_argument("--version", default="36.3.0")
+    parser.add_argument("--version", default=None, help="upstream version (default: package.json)")
     args = parser.parse_args(argv)
+    if args.version is None:
+        args.version = pinned_version()
 
     universe = build_universe(args)
     entries = ["agc/" + args.entry]
