@@ -1,18 +1,18 @@
 package demo.page.grid
 
-import io.github.shijianjs.ktjs.aggrid.AG_GRID_LOCALE_EN_US
-import io.github.shijianjs.ktjs.aggrid.AG_GRID_LOCALE_ZH_CN
 import io.github.shijianjs.ktjs.aggrid.AllCommunityModule
-import io.github.shijianjs.ktjs.aggrid.ColDef
-import io.github.shijianjs.ktjs.aggrid.GridApi
-import io.github.shijianjs.ktjs.aggrid.GridOptions
-import io.github.shijianjs.ktjs.aggrid.LocaleText
-import io.github.shijianjs.ktjs.aggrid.Module
-import io.github.shijianjs.ktjs.aggrid.RowDataTransaction
-import io.github.shijianjs.ktjs.aggrid.ThemeOrString
+import io.github.shijianjs.ktjs.aggrid.api.GridApi
 import io.github.shijianjs.ktjs.aggrid.createGrid
-import io.github.shijianjs.ktjs.aggrid.moduleRegistryStatics
-import io.github.shijianjs.ktjs.aggrid.themeQuartz
+import io.github.shijianjs.ktjs.aggrid.entities.ColDef
+import io.github.shijianjs.ktjs.aggrid.entities.GridOptions
+import io.github.shijianjs.ktjs.aggrid.entities.LocaleText
+import io.github.shijianjs.ktjs.aggrid.entities.ThemeOrStaticCssThemeOrString
+import io.github.shijianjs.ktjs.aggrid.interfaces.Module
+import io.github.shijianjs.ktjs.aggrid.interfaces.RowDataTransaction
+import io.github.shijianjs.ktjs.aggrid.locale.AG_GRID_LOCALE_EN_US
+import io.github.shijianjs.ktjs.aggrid.locale.AG_GRID_LOCALE_ZH_CN
+import io.github.shijianjs.ktjs.aggrid.modules.moduleRegistryStatics
+import io.github.shijianjs.ktjs.aggrid.theming.parts.theme.themeQuartz
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Grid
@@ -156,7 +156,7 @@ internal class GridPage : DemoPage() {
         pagination = true
         paginationPageSize = 5.0
         localeText = GridTexts.translations.current.locale
-        theme = ThemeOrString(themeQuartz)
+        theme = ThemeOrStaticCssThemeOrString(themeQuartz)
         animateRows = true
     }
 

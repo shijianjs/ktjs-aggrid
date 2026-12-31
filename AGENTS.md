@@ -17,7 +17,7 @@
 
 ## 项目概况与模块结构
 
-`ktjs-aggrid` 为 [`ag-grid-community`](https://www.npmjs.com/package/ag-grid-community) 36.3.0 提供
+`ktjs-aggrid` 为 [`ag-grid-community`](https://www.npmjs.com/package/ag-grid-community) 37.0.0 提供
 Kotlin/JS wrapper，同时覆盖 `@ag-grid-community/locale`（同一个版本锚）。**只做开源免费部分**：`ag-grid-community`
 与 locale 包都是 MIT；`ag-grid-enterprise`、`ag-grid-charts`、`@ag-grid-enterprise/*` 是商业授权，不声明、
 不引用、也不打桩。AG Charts 的类型（`AgChart*`、`AgSparklineOptions`）属于另一套收费产品，同样排除。
@@ -45,8 +45,10 @@ Kotlin/JS wrapper，同时覆盖 `@ag-grid-community/locale`（同一个版本�
 
 Kotlin 包名统一以账号的 GitHub Pages 域名倒写为前缀：`io.github.<owner>.ktjs.<name>`。不要用裸根包
 （`vaadin`、`echarts`、`iconify` 之类），否则项目间以及与其他库容易在同一 classpath 上撞包。新增模块时
-沿用该前缀，再按 npm 包加子包（如 `io.github.shijianjs.ktjs.vaadin.combobox`）。本仓库只有一个包
-`io.github.shijianjs.ktjs.aggrid`，上游 npm 生态里的 `ag-grid-community` 与 locale 包合并在这一个包里。
+沿用该前缀，再按 npm 包加子包（如 `io.github.shijianjs.ktjs.vaadin.combobox`）。本仓库的基包是
+`io.github.shijianjs.ktjs.aggrid`；`ag-grid-community` 的 `dist/types/src` 目录树映射为子包（目录名小写，
+如 `api`、`entities`、`theming.parts.theme`），`ag-stack` 与 `@ag-grid-community/locale` 分别落在 `stack`、
+`locale` 子包。每个包里的 `Aliases.kt` / `Enums.kt` / `Unions.kt` 等是包内桶文件，不再把所有声明堆进根包。
 
 按「上游发版节奏」而不是「npm 包数量」划分子模块：上游版本号相同、总是一起发版的包放在同一个 Gradle
 模块里，避免每个包都产生一个 Maven 版本和一次 Central 发布。终端应用打包时本来就会摇树，模块内多出的
@@ -55,13 +57,14 @@ Kotlin 包名统一以账号的 GitHub Pages 域名倒写为前缀：`io.github.
 
 ### AG Grid 生成器
 
-AG Grid 的公开面是 774 个 `.d.ts`（一个 `main.d.ts` 往外导出 1405 个名字），手写不可能保持同步，所以
-`ktjs-aggrid/src/jsMain/kotlin/io/github/shijianjs/ktjs/aggrid/` 下 462 个文件全部由脚本生成：
+AG Grid 的公开面是 654 个 `.d.ts`（一个 `main.d.ts` 往外导出 1418 个名字），手写不可能保持同步，所以
+`ktjs-aggrid/src/jsMain/kotlin/io/github/shijianjs/ktjs/aggrid/` 下 585 个文件全部由脚本生成：
 
 - `scripts/generate-api.py`：解析 `.d.ts` → 公开名闭包 → `--emit`（输出 Kotlin）/ `--report`（写
-  `docs/development/api-surface-report.md`）。可达声明 1882 个（interface 1040 / alias 487 / const 178 /
-  class 162 / function 11 / enum 4）。
-- `scripts/ktjs_emitter.py`：声明渲染器（类型、联合、字面量、静态成员、`@JsModule` 导入）。
+  `docs/development/api-surface-report.md`）。可达声明 1940 个（interface 1037 / alias 521 / const 202 /
+  class 165 / function 11 / enum 4）。
+- `scripts/ktjs_emitter.py`：声明渲染器（类型、联合、字面量、静态成员、`@JsModule` 导入）与包路径映射
+  （`kotlin_package()` / `kotlin_file_name()`：上游目录 → 小写子包，文件名取上游 basename，跨包引用自动补 import）。
 - `scripts/regenerate.ps1`：一条命令跑完两步。它读**仓库根**的 `build/js/node_modules`（不是模块目录），
   版本号取自 `ag-grid-community/package.json`；缺文件时提示先跑
   `./gradlew :ktjs-aggrid:kotlinNpmInstall`。它会先删掉上次发射的 `.kt`，所以上游删除的声明不会残留。

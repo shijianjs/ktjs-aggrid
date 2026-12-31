@@ -3,11 +3,12 @@
 <p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-aggrid-logo.svg" width="120" alt="ktjs-aggrid"></p>
 
 Kotlin/JS bindings for [AG Grid Community](https://www.ag-grid.com/) — the open-source half of AG Grid,
-`ag-grid-community` 36.3.0 plus `@ag-grid-community/locale` 36.3.0, both MIT licensed. The Enterprise
+`ag-grid-community` 37.0.0 plus `@ag-grid-community/locale` 37.0.0, both MIT licensed. The Enterprise
 packages are commercially licensed and out of scope; nothing from them is declared, stubbed or required.
 
-The declarations are **generated** from the published `.d.ts` files rather than transcribed: 774 type
-definition files, 1882 reachable declarations, 462 Kotlin files, all checked by the compiler.
+The declarations are **generated** from the published `.d.ts` files rather than transcribed: 654 type
+definition files, 1940 reachable declarations, 585 Kotlin files (packages mirror the upstream `src/`
+directories), all checked by the compiler.
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -19,16 +20,23 @@ definition files, 1882 reachable declarations, 462 Kotlin files, all checked by 
 
 | Module | npm package | Wrapper version |
 | --- | --- | --- |
-| [ktjs-aggrid](ktjs-aggrid/README.md) | `ag-grid-community` + `@ag-grid-community/locale` | `36.3.0-kt.1` |
+| [ktjs-aggrid](ktjs-aggrid/README.md) | `ag-grid-community` + `@ag-grid-community/locale` | `37.0.0-kt.1` |
 
 ```kotlin
-implementation("io.github.shijianjs:ktjs-aggrid:36.3.0-kt.1")
+implementation("io.github.shijianjs:ktjs-aggrid:37.0.0-kt.1")
 ```
 
 ## Quick look
 
 ```kotlin
 import io.github.shijianjs.ktjs.aggrid.*
+import io.github.shijianjs.ktjs.aggrid.api.GridApi
+import io.github.shijianjs.ktjs.aggrid.entities.ColDef
+import io.github.shijianjs.ktjs.aggrid.entities.GridOptions
+import io.github.shijianjs.ktjs.aggrid.entities.LocaleText
+import io.github.shijianjs.ktjs.aggrid.interfaces.Module
+import io.github.shijianjs.ktjs.aggrid.locale.AG_GRID_LOCALE_EN_US
+import io.github.shijianjs.ktjs.aggrid.modules.moduleRegistryStatics
 import js.objects.unsafeJso
 
 moduleRegistryStatics.registerModules(arrayOf<Module>(AllCommunityModule))

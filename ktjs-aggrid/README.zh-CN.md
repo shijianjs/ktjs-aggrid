@@ -1,9 +1,9 @@
 # ktjs-aggrid
 
-[`ag-grid-community`](https://www.npmjs.com/package/ag-grid-community) 36.3.0 与
-[`@ag-grid-community/locale`](https://www.npmjs.com/package/@ag-grid-community/locale) 36.3.0 的
+[`ag-grid-community`](https://www.npmjs.com/package/ag-grid-community) 37.0.0 与
+[`@ag-grid-community/locale`](https://www.npmjs.com/package/@ag-grid-community/locale) 37.0.0 的
 Kotlin/JS 绑定——AG Grid 的开源、MIT 许可部分。一个 Gradle 模块、一个 Kotlin 包
-（`io.github.shijianjs.ktjs.aggrid`）、462 个生成文件。
+（`io.github.shijianjs.ktjs.aggrid`，子包镜像上游类型目录结构）、585 个生成文件。
 
 `ag-grid-enterprise`、`ag-grid-charts` 以及 AG Grid 转导出的 AG Charts 类型是商业授权，这里刻意不含。
 
@@ -11,7 +11,7 @@ Kotlin/JS 绑定——AG Grid 的开源、MIT 许可部分。一个 Gradle 模�
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-aggrid:36.3.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-aggrid:37.0.0-kt.1")
 }
 ```
 
@@ -19,6 +19,13 @@ dependencies {
 
 ```kotlin
 import io.github.shijianjs.ktjs.aggrid.*
+import io.github.shijianjs.ktjs.aggrid.api.GridApi
+import io.github.shijianjs.ktjs.aggrid.entities.ColDef
+import io.github.shijianjs.ktjs.aggrid.entities.GridOptions
+import io.github.shijianjs.ktjs.aggrid.entities.LocaleText
+import io.github.shijianjs.ktjs.aggrid.interfaces.Module
+import io.github.shijianjs.ktjs.aggrid.locale.AG_GRID_LOCALE_EN_US
+import io.github.shijianjs.ktjs.aggrid.modules.moduleRegistryStatics
 import js.objects.unsafeJso
 
 moduleRegistryStatics.registerModules(arrayOf<Module>(AllCommunityModule))

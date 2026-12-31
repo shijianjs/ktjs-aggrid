@@ -10,7 +10,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 object SiteMenu {
 
     /** The AG Grid version this demo is built against; the navbar shows it under the site name. */
-    const val VERSION: String = "36.3.0"
+    const val VERSION: String = "37.0.0"
 
     /** The documentation site. */
     const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-aggrid/"

@@ -2,13 +2,13 @@
 
 ## ktjs-aggrid：AG Grid Community 的 Kotlin/JS 封装
 
-目标：为 `ag-grid-community` + `@ag-grid-community/locale`（36.3.0，均 MIT）提供编译器可检查的 Kotlin/JS
+目标：为 `ag-grid-community` + `@ag-grid-community/locale`（37.0.0，均 MIT）提供编译器可检查的 Kotlin/JS
 声明，并交付中英双语的 demo 与文档站（Pages 根为文档，`/demo/`、`/api/` 可跳转）。
 
 ### 声明覆盖
 
-- 总计：1882（每个上游可达声明一项）
-- 已完成：1882
+- 总计：1940（每个上游可达声明一项）
+- 已完成：1940
 - 明确不做：0
 - 待完成：0
 
@@ -18,16 +18,16 @@
 
 ### 成员级类型精确度
 
-- 总计：402（一处「发射结果比上游宽」记一项）
+- 总计：444（一处「发射结果比上游宽」记一项）
 - 已完成：0
-- 明确不做：348（上游未导出/收费产品、依赖已丢弃泛型无法求值的表达式）
-- 待完成：54（`intersection` 31 + `utility` 23）
+- 明确不做：378（上游未导出/收费产品、依赖已丢弃泛型无法求值的表达式）
+- 待完成：66（`intersection` 40 + `utility` 26）
 
 ### 当前待办
 
 - [x] `./gradlew pagesSite` 全量验证（docs + demo + Dokka 组装到 `build/pages`）
 - [x] 用 `gh` 把仓库 Pages 的 source 切到 GitHub Actions，并 `gh workflow run pages.yml` 跑通首次部署
-- [ ] 54 处 `intersection` / `utility` 逐条核对，能收窄的收窄，不能的移到「明确不做」
+- [ ] 66 处 `intersection` / `utility` 逐条核对，能收窄的收窄，不能的移到「明确不做」
 - [ ] Maven Central 首次发布（`release.yml` + `maven-central-publishing` 中枢登记）
 
 ### 线上地址

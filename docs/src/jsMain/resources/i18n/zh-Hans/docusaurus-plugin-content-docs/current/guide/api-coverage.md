@@ -11,29 +11,30 @@ sidebar_position: 4
 ## 流水线
 
 ```text
-build/js/node_modules/ag-grid-community/dist/types/src   774 个文件
+build/js/node_modules/ag-grid-community/dist/types/src   654 个文件
 build/js/node_modules/ag-stack/dist/types/src            AG Grid 转导出的类型
 build/js/node_modules/@ag-grid-community/locale/dist/types/src
         │
         ├─ 解析：每个导出名一个声明，成员带上原始类型表达式
-        ├─ 公开面：`main.d.ts` 导出的名字                          → 1405 个
-        ├─ 闭包：这些名字（传递地）提到的全部声明                    → 1882 个声明
-        └─ 发射：每个上游 `.d.ts` 一个 Kotlin 文件，另加四个共享桶
+        ├─ 公开面：`main.d.ts` 导出的名字                          → 1418 个
+        ├─ 闭包：这些名字（传递地）提到的全部声明                    → 1940 个声明
+        └─ 发射：上游目录映射为子包；每个 `.d.ts` 一个 Kotlin 文件，另加按包拆分的小桶
 ```
 
 | 种类 | 数量 |
 | --- | ---: |
-| interface | 1040 |
-| alias | 487 |
-| const | 178 |
-| class | 162 |
+| interface | 1037 |
+| alias | 521 |
+| const | 202 |
+| class | 165 |
 | function | 11 |
 | enum | 4 |
-| **可达声明合计** | **1882** |
+| **可达声明合计** | **1940** |
 
-共写出 462 个 Kotlin 文件。不能放进 `@file:JsModule` 文件的纯 Kotlin 声明（482 个别名、4 个数字枚举）
-被移到 `Aliases.kt` 与 `Enums.kt`；联合、字面量联合、匿名对象字面量与元组则进共享桶
-`Unions.kt`、`Literals.kt`、`InlineObjects.kt`、`Tuples.kt`。
+共写出 585 个 Kotlin 文件。上游 `src/` 目录树映射为 `io.github.shijianjs.ktjs.aggrid` 下的 Kotlin
+子包（`api`、`entities`、`interfaces`、`theming.parts.theme`……；`ag-stack` 与 locale 分别在 `stack` /
+`locale`）。不能放进 `@file:JsModule` 文件的纯 Kotlin 声明移到所在包的 `Aliases.kt` / `Enums.kt`；联合、
+字面量联合、匿名对象字面量与元组进每个包自己的 `Unions.kt`、`Literals.kt`、`InlineObjects.kt`、`Tuples.kt`。
 
 ## 上游类型怎么映射
 
@@ -61,17 +62,17 @@ build/js/node_modules/@ag-grid-community/locale/dist/types/src
   `<Class>Statics` 接口加一个 `@JsName` 映射的 `val`：`moduleRegistryStatics.registerModules(…)`、
   `agPromiseStatics.resolve(…)`。这些必须是 public，因为 internal 类型不能出现在公开签名里。
 
-## 402 处退化
+## 444 处退化
 
 报告逐条列出了发射结果比上游更宽的地方，没有一处是静默的：
 
 | 分组 | 数量 | 是什么 |
 | --- | ---: | --- |
-| `unresolved` | 193 | 上游提到但既没声明也没导出的名字——AG Grid 内部辅助类（`AgBeanStub`、`ListOption`、`IHeaderCellComp` 等），以及有 `web.*` 对应类型的 DOM 全局 |
-| `raw` | 136 | 解析器建不出模型的类型表达式：条件类型、`keyof`、构造签名、rest 参数成员 |
-| `intersection` | 31 | 发射器无法归并到单一父接口的交集（多为 `Omit<X, 'k'> & …` 与结构类型联合） |
-| `utility` | 23 | `Pick` / `Omit` / `Partial` 作用在没有单一结构等价物的类型上 |
-| `indexed` | 13 | 对已丢弃的泛型做索引访问（`T['key']`） |
+| `unresolved` | 214 | 上游提到但既没声明也没导出的名字——AG Grid 内部辅助类（`AgBeanStub`、`ListOption`、`IHeaderCellComp` 等），以及有 `web.*` 对应类型的 DOM 全局 |
+| `raw` | 143 | 解析器建不出模型的类型表达式：条件类型、`keyof`、构造签名、rest 参数成员 |
+| `intersection` | 40 | 发射器无法归并到单一父接口的交集（多为 `Omit<X, 'k'> & …` 与结构类型联合） |
+| `utility` | 26 | `Pick` / `Omit` / `Partial` 作用在没有单一结构等价物的类型上 |
+| `indexed` | 15 | 对已丢弃的泛型做索引访问（`T['key']`） |
 | `typeof` | 6 | 把 `typeof <const>` 当类型用 |
 
 每条都记录了声明名与表达式，见

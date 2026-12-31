@@ -3,10 +3,11 @@
 <p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-aggrid-logo.svg" width="120" alt="ktjs-aggrid"></p>
 
 [AG Grid Community](https://www.ag-grid.com/) 的 Kotlin/JS 绑定——AG Grid 的开源部分：`ag-grid-community`
-36.3.0 以及 `@ag-grid-community/locale` 36.3.0，二者都是 MIT 许可。Enterprise 系列是商业授权，不在范围内：
+37.0.0 以及 `@ag-grid-community/locale` 37.0.0，二者都是 MIT 许可。Enterprise 系列是商业授权，不在范围内：
 本仓库不声明、不打桩、也不依赖其中任何东西。
 
-声明是**生成的**，不是抄写的：774 个类型定义文件、1882 个可达声明、462 个 Kotlin 文件，全部由编译器检查。
+声明是**生成的**，不是抄写的：654 个类型定义文件、1940 个可达声明、585 个 Kotlin 文件（子包镜像上游 `src/`
+目录结构），全部由编译器检查。
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -18,16 +19,23 @@
 
 | 模块 | npm 包 | 封装版本 |
 | --- | --- | --- |
-| [ktjs-aggrid](ktjs-aggrid/README.md) | `ag-grid-community` + `@ag-grid-community/locale` | `36.3.0-kt.1` |
+| [ktjs-aggrid](ktjs-aggrid/README.md) | `ag-grid-community` + `@ag-grid-community/locale` | `37.0.0-kt.1` |
 
 ```kotlin
-implementation("io.github.shijianjs:ktjs-aggrid:36.3.0-kt.1")
+implementation("io.github.shijianjs:ktjs-aggrid:37.0.0-kt.1")
 ```
 
 ## 快速一瞥
 
 ```kotlin
 import io.github.shijianjs.ktjs.aggrid.*
+import io.github.shijianjs.ktjs.aggrid.api.GridApi
+import io.github.shijianjs.ktjs.aggrid.entities.ColDef
+import io.github.shijianjs.ktjs.aggrid.entities.GridOptions
+import io.github.shijianjs.ktjs.aggrid.entities.LocaleText
+import io.github.shijianjs.ktjs.aggrid.interfaces.Module
+import io.github.shijianjs.ktjs.aggrid.locale.AG_GRID_LOCALE_EN_US
+import io.github.shijianjs.ktjs.aggrid.modules.moduleRegistryStatics
 import js.objects.unsafeJso
 
 moduleRegistryStatics.registerModules(arrayOf<Module>(AllCommunityModule))

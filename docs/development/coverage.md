@@ -4,11 +4,11 @@
 
 ## 来源与范围
 
-- 来源：`ag-grid-community` 36.3.0 与 `@ag-grid-community/locale` 36.3.0 的 npm 包（`dist/types/src`，774
-  个 `.d.ts`，入口 `main.d.ts` 导出 1405 个名字）。上游源码克隆：`ag-grid/aggrid`，branch `latest`，
+- 来源：`ag-grid-community` 37.0.0 与 `@ag-grid-community/locale` 37.0.0 的 npm 包（`dist/types/src`，654
+  个 `.d.ts`，入口 `main.d.ts` 导出 1418 个名字）。上游源码克隆：`ag-grid/aggrid`，branch `latest`，
   HEAD `3a2860757a3b9de4a646cbc17c6fe1b93885c0b3`。
 - 核对日期：2026-11-15。
-- 纳入：`main.d.ts` 从导出名可达的全部声明（1882 个），以及 locale 包里的两张文案表与本仓库自写的
+- 纳入：`main.d.ts` 从导出名可达的全部声明（1940 个），以及 locale 包里的两张文案表与本仓库自写的
   demo / 文档站。
 - 不纳入：`ag-grid-enterprise`、`ag-grid-charts`、`@ag-grid-enterprise/*`（商业授权）；AG Charts 类型
   （`AgChart*`、`AgSparklineOptions`）；AG Grid 未导出的内部类。
@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 | --- | ---: |
-| 总计 | 1882 |
-| 已完成 | 1882 |
+| 总计 | 1940 |
+| 已完成 | 1940 |
 | 明确不做 | 0 |
 | 待完成 | 0 |
 
@@ -44,35 +44,28 @@
 
 | 状态 | 数量 |
 | --- | ---: |
-| 总计 | 402 |
+| 总计 | 444 |
 | 已完成 | 0 |
-| 明确不做 | 348 |
-| 待完成 | 54 |
+| 明确不做 | 378 |
+| 待完成 | 66 |
 
-### 明确不做（348）
+### 明确不做（378）
 
 | 分组 | 数量 | 排除理由 |
 | --- | ---: | --- |
-| `unresolved` | 193 | 上游提到但既没声明也没导出：内部实现类（`AgBeanStub`、`ListOption`、`IHeaderCellComp` 等）与属另一套收费产品的 AG Charts 类型。Kotlin 侧不能凭空造出它们的形状，硬编一个近似类型只会让调用方以为它受检查 |
-| `raw` | 136 | 条件类型、`keyof`、构造签名、rest 参数成员：求值依赖被丢弃的泛型参数，或本身没有外部接口可表达的形态。具体名字见报告 `### raw` |
-| `indexed` | 13 | 索引访问 `T['k']`，同样依赖泛型参数 |
+| `unresolved` | 214 | 上游提到但既没声明也没导出：内部实现类（`AgBeanStub`、`ListOption`、`IHeaderCellComp` 等）与属另一套收费产品的 AG Charts 类型。Kotlin 侧不能凭空造出它们的形状，硬编一个近似类型只会让调用方以为它受检查 |
+| `raw` | 143 | 条件类型、`keyof`、构造签名、rest 参数成员：求值依赖被丢弃的泛型参数，或本身没有外部接口可表达的形态。具体名字见报告 `### raw` |
+| `indexed` | 15 | 索引访问 `T['k']`，同样依赖泛型参数 |
 | `typeof` | 6 | `typeof <const>` 作为类型：值类型已由 `const` 自己的声明携带，重复表达没有收益 |
 
-### 待完成（54）
+### 待完成（66）
 
-`intersection`（31）与 `utility`（23）：这两类理论上可以继续往精确方向做（按 ktjs-type-mapping
+`intersection`（40）与 `utility`（26）：这两类理论上可以继续往精确方向做（按 ktjs-type-mapping
 §12 收窄成「继承更浅基接口 + `@JsName` `typedXxx`」），目前是按 `intersection_body()` 的通用规则发射的。
 
-- [ ] `intersection` 31 项，逐条核对上游语义后决定「收窄」或「改为明确不做」：`ReadyParams`、
-  `CustomFilterOptionKey`、`SimpleFilterParams`、`GridOptionsWithDefaults`、`ThemeDefaultParams`、
-  `AnyString`、`StringOrNumKeys`、`ShowValuesAsType`、`BigIntFilterParams`、`DateFilterParams`、
-  `ProvidedFilterParams`、`ScalarFilterParams`、`NumberFilterParams`、`TextFilterParams`、`PackageFileParams`、
-  `GroupCellRendererParams`、`GroupCheckboxSelectionCallbackParams`、`CalculatedColumnUpdate`、
-  `CalculatedExpressionError`、`ExcelHeaderFooter`、`_ModuleWithApi`、`MultiFilterParams`、`PdfFontFamily`、
-  `PartialCellRange`、`SetFilterParams`、`ToolbarItemShorthand`、
-  `ShowValuesAsModeDef.transformedDataType`、`ShowValuesAsModeDefResolved.transformedDataType`、
-  `ComponentType.mandatoryMethods`、`ComponentType.optionalMethods`、`RowCtrl.refreshRow`
-- [ ] `utility` 23 项，同上（名单见报告 `### utility`；其中 `Iterable`、`Partial<X>` 一类很可能最终归
+- [ ] `intersection` 40 项，逐条核对上游语义后决定「收窄」或「改为明确不做」（名单见
+  [api-surface-report.md](api-surface-report.md) 的 `### intersection`）
+- [ ] `utility` 26 项，同上（名单见报告 `### utility`；其中 `Iterable`、`Partial<X>` 一类很可能最终归
   「明确不做」）
 
 处理这些条目时若发现**无法做得更精确**，按规则把它从「待完成」移到「明确不做」并写清理由，总数不变。
@@ -81,7 +74,7 @@
 
 | 事项 | 状态 | 依据 |
 | --- | --- | --- |
-| 生成器（`generate-api.py` + `ktjs_emitter.py` + `regenerate.ps1`） | 已完成 | 462 文件重新生成后编译、Detekt 通过 |
+| 生成器（`generate-api.py` + `ktjs_emitter.py` + `regenerate.ps1`） | 已完成 | 585 文件重新生成后编译、Detekt 通过 |
 | 封装模块浏览器测试 | 已完成 | `./gradlew :ktjs-aggrid:jsBrowserTest` 5/5 |
 | demo 页（AG Grid + 中英切换 + 主题切换） | 已完成 | `./gradlew :demo:e2eTest` 6/6 |
 | 文档站（英文 + 中文，均含 4 篇正文与首页） | 已完成 | `./gradlew :docs:docusaurusBuild` 两套 locale 均 SUCCESS |

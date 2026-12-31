@@ -11,30 +11,32 @@ This page records what that produces and where it is wider than upstream.
 ## The pipeline
 
 ```text
-build/js/node_modules/ag-grid-community/dist/types/src   774 files
+build/js/node_modules/ag-grid-community/dist/types/src   654 files
 build/js/node_modules/ag-stack/dist/types/src            the types AG Grid re-exports
 build/js/node_modules/@ag-grid-community/locale/dist/types/src
         │
         ├─ parse: one declaration per exported name, members with their raw type expressions
-        ├─ public surface: the names `main.d.ts` exports             → 1405 names
-        ├─ closure: everything those names mention, transitively     → 1882 declarations
-        └─ emit: one Kotlin file per upstream `.d.ts`, plus four shared buckets
+        ├─ public surface: the names `main.d.ts` exports             → 1418 names
+        ├─ closure: everything those names mention, transitively     → 1940 declarations
+        └─ emit: upstream directories become sub-packages; one Kotlin file per `.d.ts`, plus per-package buckets
 ```
 
 | Kind | Count |
 | --- | ---: |
-| interface | 1040 |
-| alias | 487 |
-| const | 178 |
-| class | 162 |
+| interface | 1037 |
+| alias | 521 |
+| const | 202 |
+| class | 165 |
 | function | 11 |
 | enum | 4 |
-| **total reachable declarations** | **1882** |
+| **total reachable declarations** | **1940** |
 
-462 Kotlin files come out of it. Pure Kotlin declarations that cannot live in a `@file:JsModule` file
-(482 aliases, 4 numeric enums) are moved to `Aliases.kt` and `Enums.kt`; unions, literal unions,
-anonymous object literals and tuples get the shared buckets `Unions.kt`, `Literals.kt`,
-`InlineObjects.kt` and `Tuples.kt`.
+585 Kotlin files come out of it. The upstream `src/` directory tree is mirrored as Kotlin sub-packages
+under `io.github.shijianjs.ktjs.aggrid` (`api`, `entities`, `interfaces`, `theming.parts.theme`, …;
+`ag-stack` and locale under `stack` / `locale`). Pure Kotlin declarations that cannot live in a
+`@file:JsModule` file are moved to the package's `Aliases.kt` / `Enums.kt`; unions, literal unions,
+anonymous object literals and tuples get each package's `Unions.kt`, `Literals.kt`, `InlineObjects.kt`
+and `Tuples.kt`.
 
 ## How upstream types are mapped
 
@@ -63,17 +65,17 @@ Two decisions worth calling out:
   `agPromiseStatics.resolve(…)`. They are public rather than internal, because an internal type cannot
   appear in a public signature.
 
-## The 402 fallbacks
+## The 444 fallbacks
 
 The report lists every place the emitted type is wider than what upstream wrote. Nothing here is silent:
 
 | Group | Count | What it is |
 | --- | ---: | --- |
-| `unresolved` | 193 | names upstream mentions but neither declares nor exports — internal AG Grid helpers (`AgBeanStub`, `ListOption`, `IHeaderCellComp`, …) and DOM globals that have a `web.*` equivalent |
-| `raw` | 136 | type expressions the parser could not model: conditional types, `keyof`, constructor signatures, rest-parameter members |
-| `intersection` | 31 | intersections the emitter could not hoist into a single base (mostly `Omit<X, 'k'> & …` and unions of structural types) |
-| `utility` | 23 | `Pick` / `Omit` / `Partial` applied to a type that has no single structural equivalent |
-| `indexed` | 13 | indexed access (`T['key']`) over a generic that has been dropped |
+| `unresolved` | 214 | names upstream mentions but neither declares nor exports — internal AG Grid helpers (`AgBeanStub`, `ListOption`, `IHeaderCellComp`, …) and DOM globals that have a `web.*` equivalent |
+| `raw` | 143 | type expressions the parser could not model: conditional types, `keyof`, constructor signatures, rest-parameter members |
+| `intersection` | 40 | intersections the emitter could not hoist into a single base (mostly `Omit<X, 'k'> & …` and unions of structural types) |
+| `utility` | 26 | `Pick` / `Omit` / `Partial` applied to a type that has no single structural equivalent |
+| `indexed` | 15 | indexed access (`T['key']`) over a generic that has been dropped |
 | `typeof` | 6 | `typeof <const>` used as a type |
 
 Each entry names the declaration and the expression, in

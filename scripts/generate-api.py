@@ -144,6 +144,12 @@ def find_top_level(src: str, chars: str) -> int:
         if c in "'\"`":
             i = _skip_string(src, i)
             continue
+        if src.startswith(_BLOCK_OPEN, i):
+            i, _ = _skip_comment(src, i)
+            continue
+        if src.startswith(_LINE_COMMENT, i):
+            i, _ = _skip_comment(src, i)
+            continue
         if c == "<":
             angle += 1
         elif c == ">":
@@ -1627,52 +1633,65 @@ def emit(args, universe, public, decls) -> int:
         upstream="ag-grid-community",
     )
 
-    entries: dict[str, tuple[str, list[tuple[str, str]]]] = {}
+    entries: dict[tuple[str, str], tuple[str, list[tuple[str, str]]]] = {}
     emitted: set[str] = set()
-    per_file: dict[str, list[tuple[str, str]]] = {}
-    module_of: dict[str, str] = {}
+    per_file: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    module_of: dict[tuple[str, str], str] = {}
     for key in sorted(decls):
         if key[1] in emitted:
             # Two upstream files can declare the same name (`AnyString` in ag-stack); the wrapper
-            # keeps the first one, everything lands in a single Kotlin package.
+            # keeps the first one. Names stay unique across packages, so simple-name imports are
+            # unambiguous.
             continue
         emitted.add(key[1])
+        package = ktjs_emitter.kotlin_package(key[0])
         file_name = ktjs_emitter.kotlin_file_name(key[0])
-        module_of[file_name] = (
+        entry_key = (package, file_name)
+        module_of[entry_key] = (
             "@ag-grid-community/locale"
             if key[0].startswith("locale/")
             else "ag-grid-community"
         )
-        per_file.setdefault(file_name, []).append((key[1], key))
+        per_file.setdefault(entry_key, []).append((key[1], key))
 
     buckets = {"alias": "Aliases.kt", "enum": "Enums.kt"}
-    for file_name, keys in per_file.items():
+    for (package, _file_name), keys in per_file.items():
+        entry_key = (package, _file_name)
         has_values = any(decls[key].kind in ("const", "function", "class") for _n, key in keys)
         if not has_values:
-            entries[file_name] = (module_of[file_name], keys)
+            entries[entry_key] = (module_of[entry_key], keys)
             continue
         # `@file:JsModule` only accepts external declarations, so Kotlin level pieces (`typealias`,
-        # factory functions, the constant objects of numeric enums) move to files without it.
+        # factory functions, the constant objects of numeric enums) move to files without it, one
+        # bucket pair per Kotlin package.
         values = [item for item in keys if decls[item[1]].kind not in buckets]
-        entries[file_name] = (module_of[file_name], values)
+        entries[entry_key] = (module_of[entry_key], values)
         for kind, bucket in buckets.items():
             moved = [item for item in keys if decls[item[1]].kind == kind]
             if not moved:
                 continue
-            if bucket not in entries:
-                entries[bucket] = ("ag-grid-community", [])
-            entries[bucket][1].extend(moved)
+            bucket_key = (package, bucket)
+            if bucket_key not in entries:
+                entries[bucket_key] = ("ag-grid-community", [])
+            entries[bucket_key][1].extend(moved)
 
     outputs = renderer.render_all(entries)
 
     out_dir = os.path.abspath(args.out)
     if os.path.isdir(out_dir):
-        for name in os.listdir(out_dir):
-            if name.endswith(".kt"):
-                os.remove(os.path.join(out_dir, name))
+        # Every generated `.kt` under the package directory (including old sub-packages) belongs to
+        # the generator; remove them so files renamed or moved by an upstream bump do not linger.
+        for dirpath, _dirnames, filenames in os.walk(out_dir, topdown=False):
+            for name in filenames:
+                if name.endswith(".kt"):
+                    os.remove(os.path.join(dirpath, name))
+            if dirpath != out_dir and not os.listdir(dirpath):
+                os.rmdir(dirpath)
     os.makedirs(out_dir, exist_ok=True)
     for name, text in sorted(outputs.items()):
-        with open(os.path.join(out_dir, name), "w", encoding="utf-8", newline="\n") as handle:
+        target = os.path.join(out_dir, name)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text)
 
     report = surface_report(decls, public, args.unresolved, renderer.fallbacks, args.version)

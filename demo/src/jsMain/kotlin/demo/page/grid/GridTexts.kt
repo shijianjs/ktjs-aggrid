@@ -1,12 +1,12 @@
 package demo.page.grid
 
-import io.github.shijianjs.ktjs.aggrid.LocaleText
+import io.github.shijianjs.ktjs.aggrid.entities.LocaleText
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Lang
 import io.github.shijianjs.ktjs.dom.i18n.Localized
 import io.github.shijianjs.ktjs.dom.i18n.Translations
-import io.github.shijianjs.ktjs.aggrid.AG_GRID_LOCALE_EN_US
-import io.github.shijianjs.ktjs.aggrid.AG_GRID_LOCALE_ZH_CN
+import io.github.shijianjs.ktjs.aggrid.locale.AG_GRID_LOCALE_EN_US
+import io.github.shijianjs.ktjs.aggrid.locale.AG_GRID_LOCALE_ZH_CN
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 
 /** Every string this page shows, in one language. */

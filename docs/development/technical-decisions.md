@@ -4,14 +4,14 @@
 
 ## 范围
 
-- **只做 `ag-grid-community` + `@ag-grid-community/locale`（均 MIT，36.3.0）。** Enterprise 与 AG Charts
+- **只做 `ag-grid-community` + `@ag-grid-community/locale`（均 MIT，37.0.0）。** Enterprise 与 AG Charts
   是商业授权：不声明、不打桩、不保留「以后补」的占位。仓库里任何地方都不出现
   `ag-grid-enterprise` 的 import。
 - `ag-stack` 是 `ag-grid-community` 的转导出依赖，只取被 AG Grid 类型引用的部分，不单独声明它自己的入口。
 
 ## 生成而不是手写
 
-- 774 个 `.d.ts`、1405 个导出名，手写无法与上游保持同步，且无法自证「没抄错」。因此声明全部由
+- 654 个 `.d.ts`、1418 个导出名，手写无法与上游保持同步，且无法自证「没抄错」。因此声明全部由
   `scripts/generate-api.py` + `scripts/ktjs_emitter.py` 生成，`scripts/regenerate.ps1` 一条命令重跑。
 - **生成物一律不手改。** 改错的落点永远是 emitter；生成文件重新生成即被覆盖。
 - 生成器输入是 `build/js/node_modules` 里 npm 装下来的 `dist/types/src`（不是上游源码树的 `src`），
@@ -61,7 +61,7 @@ webpack 里生成**具名导入**（`import { createGrid as createGrid } from 'a
 
 - **demo 不用 CSS 文件主题。** AG Grid 33+ 默认 Theming API；同时加载 `ag-grid.css` 会触发 AG Grid
   error #239（e2e 的「无 console 错误」用例会失败）。所以 demo 删掉了 `agGridStyles` 复制任务与两个
-  CSS `<link>`，主题通过 `theme = ThemeOrString(themeQuartz.withPart(colorSchemeDark))`。
+  CSS `<link>`，主题通过 `theme = ThemeOrStaticCssThemeOrString(themeQuartz.withPart(colorSchemeDark))`。
 - **语言切换 = 重建网格。** `localeText` 只在创建时读取，列头文案一起变的最省做法是 `api.destroy()` →
   `createGrid`。代价是丢状态，demo 明确接受。
 - demo 的双语文案是 Kotlin 里的一张 `Copy` 表（`english` / `chinese` 两个实例），页面元素字段持有引用，
@@ -74,7 +74,7 @@ webpack 里生成**具名导入**（`import { createGrid as createGrid } from 'a
 采用 `ktjs-monaco-editor` 的口径：**生成器写出 + 模块编译通过（含 Detekt）+ 关键路径浏览器抽样**，
 逐项清单见 [coverage.md](coverage.md)。成员级的类型宽化不在该口径内，单独记在 coverage.md 第 2 节。
 
-理由：上游 1882 个声明里绝大多数是配置对象字段，写「每个成员一个用例」既不现实，也不能提高可信度；
+理由：上游 1940 个声明里绝大多数是配置对象字段，写「每个成员一个用例」既不现实，也不能提高可信度；
 可信度来自「生成规则固定 + 编译检查 + 真实运行时抽样」。
 
 ## 已知的坑（都付过代价）

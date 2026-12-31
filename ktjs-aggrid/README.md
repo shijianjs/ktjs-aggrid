@@ -1,9 +1,9 @@
 # ktjs-aggrid
 
-Kotlin/JS bindings for [`ag-grid-community`](https://www.npmjs.com/package/ag-grid-community) 36.3.0 and
-[`@ag-grid-community/locale`](https://www.npmjs.com/package/@ag-grid-community/locale) 36.3.0 — the
-open-source, MIT licensed part of AG Grid. One Gradle module, one Kotlin package
-(`io.github.shijianjs.ktjs.aggrid`), 462 generated files.
+Kotlin/JS bindings for [`ag-grid-community`](https://www.npmjs.com/package/ag-grid-community) 37.0.0 and
+[`@ag-grid-community/locale`](https://www.npmjs.com/package/@ag-grid-community/locale) 37.0.0 — the
+open-source, MIT licensed part of AG Grid. One Gradle module, base package `io.github.shijianjs.ktjs.aggrid`
+with sub-packages mirroring the upstream type directories, 585 generated files.
 
 `ag-grid-enterprise`, `ag-grid-charts` and the AG Charts types AG Grid re-exports are commercially
 licensed and deliberately absent.
@@ -12,7 +12,7 @@ licensed and deliberately absent.
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-aggrid:36.3.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-aggrid:37.0.0-kt.1")
 }
 ```
 
@@ -20,6 +20,13 @@ dependencies {
 
 ```kotlin
 import io.github.shijianjs.ktjs.aggrid.*
+import io.github.shijianjs.ktjs.aggrid.api.GridApi
+import io.github.shijianjs.ktjs.aggrid.entities.ColDef
+import io.github.shijianjs.ktjs.aggrid.entities.GridOptions
+import io.github.shijianjs.ktjs.aggrid.entities.LocaleText
+import io.github.shijianjs.ktjs.aggrid.interfaces.Module
+import io.github.shijianjs.ktjs.aggrid.locale.AG_GRID_LOCALE_EN_US
+import io.github.shijianjs.ktjs.aggrid.modules.moduleRegistryStatics
 import js.objects.unsafeJso
 
 moduleRegistryStatics.registerModules(arrayOf<Module>(AllCommunityModule))

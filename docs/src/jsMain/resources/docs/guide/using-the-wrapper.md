@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # Using the wrapper
 
-The module publishes as `io.github.shijianjs:ktjs-aggrid:36.3.0-kt.1` (the upstream version plus the
+The module publishes as `io.github.shijianjs:ktjs-aggrid:37.0.0-kt.1` (the upstream version plus the
 wrapper revision). Adding it to a Kotlin/JS module is one line; the npm packages it wraps come with it,
 because the wrapper declares them as Kotlin/JS npm dependencies:
 
@@ -17,14 +17,16 @@ kotlin {
     sourceSets {
         jsMain.dependencies {
             implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.2")
-            implementation("io.github.shijianjs:ktjs-aggrid:36.3.0-kt.1")
+            implementation("io.github.shijianjs:ktjs-aggrid:37.0.0-kt.1")
         }
     }
 }
 ```
 
-Every declaration lives in one Kotlin package, `io.github.shijianjs.ktjs.aggrid`, with the same names
-AG Grid uses — there is nothing to look up beyond the upstream docs.
+Declarations live under `io.github.shijianjs.ktjs.aggrid`, with sub-packages mirroring the
+upstream `src/` directory tree (`api`, `entities`, `interfaces`, `modules`, `theming/parts/theme`, …;
+`ag-stack` and locale under `stack` and `locale`). Names are the ones AG Grid uses, so only the
+import path follows the upstream file that declares the type.
 
 ## Register the modules, then create the grid
 
@@ -34,9 +36,9 @@ static member of the upstream `ModuleRegistry` class, which the wrapper exposes 
 
 ```kotlin
 import io.github.shijianjs.ktjs.aggrid.AllCommunityModule
-import io.github.shijianjs.ktjs.aggrid.Module
 import io.github.shijianjs.ktjs.aggrid.createGrid
-import io.github.shijianjs.ktjs.aggrid.moduleRegistryStatics
+import io.github.shijianjs.ktjs.aggrid.interfaces.Module
+import io.github.shijianjs.ktjs.aggrid.modules.moduleRegistryStatics
 
 moduleRegistryStatics.registerModules(arrayOf<Module>(AllCommunityModule))
 
@@ -52,7 +54,7 @@ covariant, and the modules are declared as their narrower upstream types.
 flowchart LR
     MOD["moduleRegistryStatics.registerModules(AllCommunityModule)"] --> GRID["createGrid(host, options, null)"]
     OPT["unsafeJso<GridOptions> { columnDefs; rowData; … }"] --> GRID
-    THEME["theme = ThemeOrString(themeQuartz)"] --> GRID
+    THEME["theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz)"] --> GRID
     LOCALE["localeText = AG_GRID_LOCALE_ZH_CN"] --> GRID
     GRID --> API["GridApi: getDisplayedRowCount / setGridOption / applyTransaction"]
     API --> DESTROY["destroy() before the page recreates the grid"]
@@ -122,7 +124,7 @@ Upstream string unions are `sealed external interface`s with a constant object n
 a compile error rather than a mysterious runtime default:
 
 ```kotlin
-import io.github.shijianjs.ktjs.aggrid.LabelAlignments
+import io.github.shijianjs.ktjs.aggrid.agwidgets.LabelAlignments
 
 labelAlignment = LabelAlignments.left       // upstream: 'left' | 'right' | 'top'
 ```
@@ -132,7 +134,7 @@ The locale packages arrive as plain data. `AG_GRID_LOCALE_EN_US` and `AG_GRID_LO
 emitter leaves as an empty interface, so hand the table over as is:
 
 ```kotlin
-import io.github.shijianjs.ktjs.aggrid.AG_GRID_LOCALE_ZH_CN
+import io.github.shijianjs.ktjs.aggrid.locale.AG_GRID_LOCALE_ZH_CN
 
 localeText = AG_GRID_LOCALE_ZH_CN.unsafeCast<LocaleText>()
 ```
@@ -146,16 +148,16 @@ The Theming API is a grid option, not a stylesheet. The wrapper exports the stoc
 colour-scheme parts, and `Theme.withPart(...)` returns a new theme:
 
 ```kotlin
-import io.github.shijianjs.ktjs.aggrid.ThemeOrString
-import io.github.shijianjs.ktjs.aggrid.colorSchemeDark
-import io.github.shijianjs.ktjs.aggrid.themeQuartz
+import io.github.shijianjs.ktjs.aggrid.entities.ThemeOrStaticCssThemeOrStaticCssThemeOrString
+import io.github.shijianjs.ktjs.aggrid.theming.parts.colorscheme.colorSchemeDark
+import io.github.shijianjs.ktjs.aggrid.theming.parts.theme.themeQuartz
 
-theme = ThemeOrString(themeQuartz)
+theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz)
 // or, dark:
-theme = ThemeOrString(themeQuartz.withPart(colorSchemeDark))
+theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz.withPart(colorSchemeDark))
 ```
 
-`theme` is also how you keep a CSS-file theme working: `ThemeOrString("legacy")` plus `ag-grid.css` in
+`theme` is also how you keep a CSS-file theme working: `ThemeOrStaticCssThemeOrStaticCssThemeOrString("legacy")` plus `ag-grid.css` in
 the page. Mixing the two without saying so is what AG Grid reports as error #239.
 
 ## Where the wrapper stops
@@ -166,5 +168,5 @@ the page. Mixing the two without saying so is what AG Grid reports as error #239
 - **`any` / `unknown` stay `JsAny`.** That is the upstream truth, not a shortcut.
 - **Objects come from `unsafeJso`,** never from a wrapper-specific builder; there is no DSL to learn.
 
-The full picture, including the 402 places where the emitted type is wider than upstream's, is in
+The full picture, including the 444 places where the emitted type is wider than upstream's, is in
 [API coverage](api-coverage.md).
