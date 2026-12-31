@@ -28,7 +28,7 @@
 - [x] `./gradlew pagesSite` 全量验证（docs + demo + Dokka 组装到 `build/pages`）
 - [x] 用 `gh` 把仓库 Pages 的 source 切到 GitHub Actions，并 `gh workflow run pages.yml` 跑通首次部署
 - [ ] 66 处 `intersection` / `utility` 逐条核对，能收窄的收窄，不能的移到「明确不做」
-- [ ] Maven Central 首次发布（`release.yml` + `maven-central-publishing` 中枢登记）
+- [x] Maven Central 首次发布 `37.0.0-kt.1` 已登记到中枢（`release-1`），等待中枢手动 `upload=true`
 
 ### 线上地址
 
