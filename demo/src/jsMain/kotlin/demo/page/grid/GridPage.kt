@@ -3,6 +3,7 @@ package demo.page.grid
 import io.github.shijianjs.ktjs.aggrid.AllCommunityModule
 import io.github.shijianjs.ktjs.aggrid.api.GridApi
 import io.github.shijianjs.ktjs.aggrid.createGrid
+import io.github.shijianjs.ktjs.aggrid.entities.ArrayDoubleOrBoolean
 import io.github.shijianjs.ktjs.aggrid.entities.ColDef
 import io.github.shijianjs.ktjs.aggrid.entities.GridOptions
 import io.github.shijianjs.ktjs.aggrid.entities.LocaleText
@@ -155,6 +156,10 @@ internal class GridPage : DemoPage() {
         }
         pagination = true
         paginationPageSize = 5.0
+        // AG Grid 37 defaults the selector to `true`, whose options are [20, 50, 100]. When the current
+        // page size is not in that list the pager adds and selects an empty option, so the selector reads
+        // blank; listing 5 here keeps the shown value in step with the rows on the page.
+        paginationPageSizeSelector = ArrayDoubleOrBoolean(arrayOf(5.0, 10.0, 20.0))
         localeText = GridTexts.translations.current.locale
         theme = ThemeOrStaticCssThemeOrString(themeQuartz)
         animateRows = true

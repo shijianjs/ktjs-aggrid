@@ -41,6 +41,11 @@ class DemoPageTest {
         assertEquals(5, page.locator(".ag-row").count(), "five rows on the first page")
         assertEquals("7", page.locator("[data-status]").getAttribute("data-rows"), "seven sample rows")
         assertEquals("2", page.locator("[data-status]").getAttribute("data-pages"), "two pages")
+        assertEquals(
+            "5",
+            page.locator(".ag-paging-page-size .ag-picker-field-display").textContent()?.trim(),
+            "the page size selector shows the current page size instead of a blank option",
+        )
         assertTrue(
             (page.locator("[data-grid]").first().textContent() ?: "").contains("Make"),
             "the column headers come from the page's strings",
