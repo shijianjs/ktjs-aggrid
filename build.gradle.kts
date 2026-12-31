@@ -173,7 +173,7 @@ subprojects {
             licenses {
                 license {
                     name.set("MIT License")
-                    url.set("https://github.com/shijianjs/ktjs-aggrid/blob/master/LICENSE")
+                    url.set("https://github.com/shijianjs/ktjs-aggrid/blob/main/LICENSE")
                 }
             }
 
@@ -187,8 +187,8 @@ subprojects {
 
             scm {
                 url.set("https://github.com/shijianjs/ktjs-aggrid")
-                connection.set("scm:git:git://github.com/shijianjs/ktjs-wrapper-template.git")
-                developerConnection.set("scm:git:ssh://git@github.com/shijianjs/ktjs-wrapper-template.git")
+                connection.set("scm:git:git://github.com/shijianjs/ktjs-aggrid.git")
+                developerConnection.set("scm:git:ssh://git@github.com/shijianjs/ktjs-aggrid.git")
             }
         }
     }

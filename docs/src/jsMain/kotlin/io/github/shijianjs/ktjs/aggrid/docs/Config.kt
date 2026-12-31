@@ -112,11 +112,9 @@ fun docusaurusConfig(): Config = unsafeJso {
     // ```mermaid fence compiles into. Its palette and look are site configuration
     // (`themeConfig.mermaid` below).
     //
-    // The empty options object is not decoration: the wrapper this site builds against
-    // (`3.10.2-kt.2`) turns `PluginConfig(name)` into a one-element array, and Docusaurus' schema
-    // accepts only a bare string or an exactly two-element `[name, options]` tuple — the
-    // one-argument form fails at config load with "Bad Docusaurus theme value themes[0]". Once a
-    // wrapper carrying the fix is released the bare name is enough again.
+    // The empty options object keeps the theme entry as the two-element `[name, options]` tuple
+    // Docusaurus' schema expects; the one-argument `PluginConfig(name)` form produced a one-element
+    // array and failed at config load with "Bad Docusaurus theme value themes[0]".
     themes = arrayOf<PluginConfig?>(
         PluginConfig("@docusaurus/theme-mermaid", unsafeJso<PluginOptions> { }),
     )
@@ -249,7 +247,7 @@ fun docusaurusConfig(): Config = unsafeJso {
  * The sidebars, imported by the generated `sidebars.mjs`.
  *
  * One id-matched sidebar; the navbar links to it by id. Doc ids are file paths without the
- * extension (``user-guide/getting-started`` is `docs/user-guide/getting-started.md`).
+ * extension (``user-guide/using-the-wrapper`` is `docs/user-guide/using-the-wrapper.md`).
  */
 @JsExport
 fun sidebars(): SidebarsConfig = unsafeJso<Sidebars> {

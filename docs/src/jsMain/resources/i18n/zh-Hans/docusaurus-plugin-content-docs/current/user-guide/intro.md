@@ -49,6 +49,6 @@ flowchart LR
 
 ## 下一步
 
-- [快速开始](development/quick-start.md) —— 构建、测试、两个开发服务器。
+- [快速开始](../development/quick-start.md) —— 构建、测试、两个开发服务器。
 - [使用封装](using-the-wrapper.md) —— 注册模块、创建表格、选项、事务、本地化与主题。
-- [API 覆盖](development/api-coverage.md) —— 声明是怎么产出的、444 处退化是什么、封装表达不了什么。
+- [API 覆盖](../development/api-coverage.md) —— 声明是怎么产出的、444 处退化是什么、封装表达不了什么。

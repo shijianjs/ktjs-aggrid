@@ -16,7 +16,7 @@ kotlin {
     }
     sourceSets {
         jsMain.dependencies {
-            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.2")
+            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.12.5")
             implementation("io.github.shijianjs:ktjs-aggrid:37.0.0-kt.1")
         }
     }
@@ -54,7 +54,7 @@ covariant, and the modules are declared as their narrower upstream types.
 flowchart LR
     MOD["moduleRegistryStatics.registerModules(AllCommunityModule)"] --> GRID["createGrid(host, options, null)"]
     OPT["unsafeJso<GridOptions> { columnDefs; rowData; … }"] --> GRID
-    THEME["theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz)"] --> GRID
+    THEME["theme = ThemeOrStaticCssThemeOrString(themeQuartz)"] --> GRID
     LOCALE["localeText = AG_GRID_LOCALE_ZH_CN"] --> GRID
     GRID --> API["GridApi: getDisplayedRowCount / setGridOption / applyTransaction"]
     API --> DESTROY["destroy() before the page recreates the grid"]
@@ -148,16 +148,16 @@ The Theming API is a grid option, not a stylesheet. The wrapper exports the stoc
 colour-scheme parts, and `Theme.withPart(...)` returns a new theme:
 
 ```kotlin
-import io.github.shijianjs.ktjs.aggrid.entities.ThemeOrStaticCssThemeOrStaticCssThemeOrString
+import io.github.shijianjs.ktjs.aggrid.entities.ThemeOrStaticCssThemeOrString
 import io.github.shijianjs.ktjs.aggrid.theming.parts.colorscheme.colorSchemeDark
 import io.github.shijianjs.ktjs.aggrid.theming.parts.theme.themeQuartz
 
-theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz)
+theme = ThemeOrStaticCssThemeOrString(themeQuartz)
 // or, dark:
-theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz.withPart(colorSchemeDark))
+theme = ThemeOrStaticCssThemeOrString(themeQuartz.withPart(colorSchemeDark))
 ```
 
-`theme` is also how you keep a CSS-file theme working: `ThemeOrStaticCssThemeOrStaticCssThemeOrString("legacy")` plus `ag-grid.css` in
+`theme` is also how you keep a CSS-file theme working: `ThemeOrStaticCssThemeOrString("legacy")` plus `ag-grid.css` in
 the page. Mixing the two without saying so is what AG Grid reports as error #239.
 
 ## Where the wrapper stops

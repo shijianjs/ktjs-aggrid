@@ -52,8 +52,8 @@ next to this site and the demo.
 
 ## Where to go next
 
-- [Getting started](development/quick-start.md) — build it, test it, run the two dev servers.
+- [Getting started](../development/quick-start.md) — build it, test it, run the two dev servers.
 - [Using the wrapper](using-the-wrapper.md) — registration, grid creation, options, transactions,
   locale and theming.
-- [API coverage](development/api-coverage.md) — how the declarations are produced, what the 444 fallbacks are,
+- [API coverage](../development/api-coverage.md) — how the declarations are produced, what the 444 fallbacks are,
   and what the wrapper cannot express.

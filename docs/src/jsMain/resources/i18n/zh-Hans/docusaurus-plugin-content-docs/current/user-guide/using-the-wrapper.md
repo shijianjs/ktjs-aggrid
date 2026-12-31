@@ -15,7 +15,7 @@ kotlin {
     }
     sourceSets {
         jsMain.dependencies {
-            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.2")
+            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.12.5")
             implementation("io.github.shijianjs:ktjs-aggrid:37.0.0-kt.1")
         }
     }
@@ -50,7 +50,7 @@ val api = createGrid(hostElement, gridOptions(), null)
 flowchart LR
     MOD["moduleRegistryStatics.registerModules(AllCommunityModule)"] --> GRID["createGrid(host, options, null)"]
     OPT["unsafeJso<GridOptions> { columnDefs; rowData; … }"] --> GRID
-    THEME["theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz)"] --> GRID
+    THEME["theme = ThemeOrStaticCssThemeOrString(themeQuartz)"] --> GRID
     LOCALE["localeText = AG_GRID_LOCALE_ZH_CN"] --> GRID
     GRID --> API["GridApi：getDisplayedRowCount / setGridOption / applyTransaction"]
     API --> DESTROY["destroy()：页面重建表格前必须调"]
@@ -139,16 +139,16 @@ localeText = AG_GRID_LOCALE_ZH_CN.unsafeCast<LocaleText>()
 Theming API 是一个网格选项，不是样式表。封装导出了内置主题与配色部件，`Theme.withPart(...)` 返回新主题：
 
 ```kotlin
-import io.github.shijianjs.ktjs.aggrid.entities.ThemeOrStaticCssThemeOrStaticCssThemeOrString
+import io.github.shijianjs.ktjs.aggrid.entities.ThemeOrStaticCssThemeOrString
 import io.github.shijianjs.ktjs.aggrid.theming.parts.colorscheme.colorSchemeDark
 import io.github.shijianjs.ktjs.aggrid.theming.parts.theme.themeQuartz
 
-theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz)
+theme = ThemeOrStaticCssThemeOrString(themeQuartz)
 // 深色则是：
-theme = ThemeOrStaticCssThemeOrStaticCssThemeOrString(themeQuartz.withPart(colorSchemeDark))
+theme = ThemeOrStaticCssThemeOrString(themeQuartz.withPart(colorSchemeDark))
 ```
 
-`theme` 也是保留 CSS 文件主题的方式：`ThemeOrStaticCssThemeOrStaticCssThemeOrString("legacy")` 加上页面里的 `ag-grid.css`。
+`theme` 也是保留 CSS 文件主题的方式：`ThemeOrStaticCssThemeOrString("legacy")` 加上页面里的 `ag-grid.css`。
 两者混用又不说明，就是 AG Grid 报的 #239 错误。
 
 ## 封装的边界
